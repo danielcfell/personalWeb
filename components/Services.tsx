@@ -2,10 +2,10 @@
 
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import {
-  Compass,
-  Code,
-  Layout,
-  Gauge,
+  RocketLaunch,
+  Storefront,
+  Sparkle,
+  ChatsCircle,
   type Icon,
 } from "@phosphor-icons/react";
 import { services, type Service, type ServiceIcon } from "@/content/services";
@@ -13,10 +13,10 @@ import { services, type Service, type ServiceIcon } from "@/content/services";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const ICONS: Record<ServiceIcon, Icon> = {
-  strategy: Compass,
-  engineering: Code,
-  interface: Layout,
-  systems: Gauge,
+  delivery: RocketLaunch,
+  business: Storefront,
+  ai: Sparkle,
+  communication: ChatsCircle,
 };
 
 function onMove(e: React.MouseEvent<HTMLDivElement>) {

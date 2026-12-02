@@ -1,6 +1,6 @@
 // Icon keys map to a line glyph in the component (presentation decides the
 // actual glyph; content only declares intent).
-export type ServiceIcon = "strategy" | "engineering" | "interface" | "systems";
+export type ServiceIcon = "delivery" | "business" | "ai" | "communication";
 
 export type Service = {
   icon: ServiceIcon;
@@ -10,32 +10,32 @@ export type Service = {
 
 export const services = {
   index: "02",
-  label: "Qué hago",
-  heading: "Full-stack, de la base de datos a la interfaz.",
+  label: "Cómo trabajo",
+  heading: "Resuelvo problemas reales y los llevo a producción.",
   items: [
     {
-      icon: "interface",
-      name: "Frontend",
+      icon: "delivery",
+      name: "De la idea al deploy",
       description:
-        "Interfaces rápidas, accesibles y responsivas con React y Next.js. Código limpio y una experiencia cuidada en cualquier pantalla.",
+        "Tomo un problema sin definir, lo aterrizo en requisitos, lo construyo y lo dejo funcionando en producción. No entrego “mi parte”: entrego algo que se usa.",
     },
     {
-      icon: "engineering",
-      name: "Backend y APIs",
+      icon: "business",
+      name: "Entiendo el negocio antes de construir",
       description:
-        "APIs y lógica de negocio con Node.js y bases de datos SQL/NoSQL. Servicios confiables, seguros y pensados para escalar.",
+        "He desarrollado sistemas de facturación, gestión y automatización para negocios reales en Ecuador. Antes de escribir código pregunto qué duele, cuánto cuesta y qué pasa si no se resuelve.",
     },
     {
-      icon: "systems",
-      name: "Sistemas end-to-end",
+      icon: "ai",
+      name: "Uso IA, respondo por el resultado",
       description:
-        "Sistemas de gestión, facturación e inventario completos: del modelo de datos y la API hasta la interfaz que usa el usuario final.",
+        "Trabajo con IA a diario para ir más rápido. Mi parte es la que no se delega: definir bien el problema, revisar lo generado, detectar errores y decidir qué llega a producción.",
     },
     {
-      icon: "strategy",
-      name: "Automatización e integraciones",
+      icon: "communication",
+      name: "Comunico decisiones, no solo código",
       description:
-        "Integraciones y bots (incluido WhatsApp) que conectan herramientas y eliminan trabajo manual repetitivo.",
+        "Explico los trade-offs en lenguaje claro, tanto a clientes no técnicos como a otros devs, y documento el porqué de cada decisión para que el equipo no dependa de mí.",
     },
   ] satisfies Service[],
 };
