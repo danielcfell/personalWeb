@@ -110,25 +110,26 @@ export function Hero() {
             variants={item}
             className="mt-12 flex flex-wrap items-center gap-4"
           >
+            {/* CV — acción principal: botón cian sólido con brillo. */}
+            <a
+              href={hero.cv.href}
+              download
+              className="group inline-flex items-center gap-3 bg-signal px-6 py-3.5 text-sm font-semibold text-ink shadow-[0_0_28px_rgba(34,211,238,0.35)] transition-[box-shadow,transform] duration-200 ease-out hover:shadow-[0_0_40px_rgba(34,211,238,0.6)] active:scale-[0.98]"
+            >
+              <DownloadSimple
+                weight="bold"
+                className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
+              />
+              {hero.cv.label}
+            </a>
             <a
               href={hero.primary.href}
-              className="group inline-flex items-center gap-3 border border-line-2 px-6 py-3.5 text-sm font-medium text-bone transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out hover:border-signal hover:bg-signal hover:text-ink hover:shadow-[0_0_28px_rgba(34,211,238,0.3)] active:scale-[0.98]"
+              className="group inline-flex items-center gap-3 border border-line-2 px-6 py-3.5 text-sm font-medium text-bone transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out hover:border-signal hover:text-signal active:scale-[0.98]"
             >
               {hero.primary.label}
               <ArrowRight
                 weight="bold"
                 className="size-4 transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </a>
-            <a
-              href={hero.cv.href}
-              download
-              className="group inline-flex items-center gap-2 px-2 py-3.5 text-sm text-muted transition-colors duration-200 ease-out hover:text-bone active:scale-[0.98]"
-            >
-              {hero.cv.label}
-              <DownloadSimple
-                weight="bold"
-                className="size-4 text-faint transition-all duration-300 group-hover:translate-y-0.5 group-hover:text-signal"
               />
             </a>
             <a
