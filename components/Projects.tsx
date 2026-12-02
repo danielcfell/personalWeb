@@ -64,7 +64,7 @@ function BrowserFrame({
   index: number;
   reduce: boolean;
 }) {
-  const shots = project.desktop;
+  const shots = project.desktop ?? [];
   return (
     <div className="glass relative overflow-hidden rounded-2xl border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-[transform,border-color,box-shadow] duration-300 ease-out group-hover:-translate-y-1 group-hover:border-signal/30 group-hover:shadow-[0_28px_70px_rgba(0,0,0,0.5),0_0_30px_rgba(34,211,238,0.12)]">
       <div className="flex items-center gap-3 border-b border-white/5 px-4 py-3">
@@ -176,12 +176,14 @@ function ProjectRow({
   index: number;
   reduce: boolean;
 }) {
+  const hasDesktop = !!project.desktop?.length;
   const hasMobile = !!project.mobile?.length;
-  const [mode, setMode] = useState<"desktop" | "mobile">("desktop");
+  // Apps solo móviles (sin capturas desktop) arrancan directo en el teléfono.
+  const [mode, setMode] = useState<"desktop" | "mobile">(hasDesktop ? "desktop" : "mobile");
   const [rawI, setI] = useState(0);
   const touchX = useRef<number | null>(null);
 
-  const shots = mode === "mobile" && project.mobile ? project.mobile : project.desktop;
+  const shots = (mode === "mobile" ? project.mobile : project.desktop) ?? [];
   const count = shots.length;
   // Desktop y mobile pueden tener distinta cantidad de capturas: al alternar,
   // el índice anterior puede quedar fuera de rango antes de que corra el efecto.
@@ -219,7 +221,7 @@ function ProjectRow({
     >
       {/* Media */}
       <div className={`md:col-span-7 ${imageRight ? "md:order-2" : ""}`}>
-        {hasMobile && (
+        {hasDesktop && hasMobile && (
           <div className="mb-5 flex justify-end">
             <ModeToggle mode={mode} setMode={setMode} />
           </div>
@@ -286,19 +288,29 @@ function ProjectRow({
           ))}
         </ul>
 
-        {project.liveUrl && (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group/link mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-bone transition-colors duration-200 ease-out hover:text-signal"
-          >
-            Ver en vivo
-            <ArrowUpRight
-              weight="bold"
-              className="size-4 text-signal transition-transform duration-200 ease-out group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
-            />
-          </a>
+        {(project.liveUrl || project.repoUrl) && (
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+            {[
+              { href: project.liveUrl, label: "Ver en vivo" },
+              { href: project.repoUrl, label: "Ver código" },
+            ]
+              .filter((l): l is { href: string; label: string } => !!l.href)
+              .map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/link inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-bone transition-colors duration-200 ease-out hover:text-signal"
+                >
+                  {l.label}
+                  <ArrowUpRight
+                    weight="bold"
+                    className="size-4 text-signal transition-transform duration-200 ease-out group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                  />
+                </a>
+              ))}
+          </div>
         )}
       </div>
     </motion.article>
